@@ -10,6 +10,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.github.amirbahadoramiri.telegramdialog.TelegramAlertDialog
 import com.github.amirbahadoramiri.telegramdialog.TelegramConfirmDialog
+import com.github.amirbahadoramiri.telegramdialog.TelegramCustomDialog
 import com.github.amirbahadoramiri.telegramdialog.TelegramInputConfirmDialog
 import com.github.amirbahadoramiri.telegramdialog.TelegramInputDialog
 import com.github.amirbahadoramiri.telegramdialog.TelegramLoadingDialog
@@ -19,6 +20,7 @@ import com.github.amirbahadoramiri.telegramdialog.TelegramProgressDialog
 import com.github.amirbahadoramiri.telegramdialog.direction.DialogDirection
 import com.github.amirbahadoramiri.telegramdialog.listeners.OnAlertListener
 import com.github.amirbahadoramiri.telegramdialog.listeners.OnConfirmListener
+import com.github.amirbahadoramiri.telegramdialog.listeners.OnCustomDialogListener
 import com.github.amirbahadoramiri.telegramdialog.listeners.OnInputConfirmListener
 import com.github.amirbahadoramiri.telegramdialog.listeners.OnInputListener
 import com.github.amirbahadoramiri.telegramdialog.listeners.OnMenuListener
@@ -160,6 +162,27 @@ class MainActivity : AppCompatActivity() {
 
                 override fun onPositiveButtonClicked(text: String) {
                     Toast.makeText(this@MainActivity, text, Toast.LENGTH_SHORT).show()
+                    dialog.dismiss()
+                }
+
+                override fun onCanceled() {}
+            })
+            dialog.show()
+        }
+
+        addButton(container, "Custom Dialog") {
+            val dialog = TelegramCustomDialog(this)
+                .setTitle("Custom Dialog")
+                .setMessage("Fill in the fields below")
+                .addEditText("Name")
+                .addEditText("Email")
+                .addButton("Cancel")
+                .addButton("Save")
+            dialog.setOnClickListener(object : OnCustomDialogListener {
+                override fun onButtonClicked(buttonIndex: Int, buttonText: String, editTextValues: List<String>) {
+                    if (buttonIndex == 1) {
+                        Toast.makeText(this@MainActivity, editTextValues.joinToString(", "), Toast.LENGTH_SHORT).show()
+                    }
                     dialog.dismiss()
                 }
 
